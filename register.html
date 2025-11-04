@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar - To Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container small">
+    <h2>📝 Daftar Akun Baru</h2>
+    <input type="email" id="regEmail" placeholder="Email">
+    <input type="password" id="regPassword" placeholder="Password (min 6 karakter)">
+    <button id="registerBtn">Daftar</button>
+    <p>Sudah punya akun? <a href="login.html">Login</a></p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7JlvOA_0iqrZHNHIxa61V7qlWn1TRclk",
+      authDomain: "manajemen-tugas-cloud.firebaseapp.com",
+      projectId: "manajemen-tugas-cloud",
+      storageBucket: "manajemen-tugas-cloud.firebasestorage.app",
+      messagingSenderId: "589066594631",
+      appId: "1:589066594631:web:dfe0eac13249c9902b4462"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    document.getElementById("registerBtn").addEventListener("click", async () => {
+      const email = document.getElementById("regEmail").value;
+      const password = document.getElementById("regPassword").value;
+
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        alert("Akun berhasil dibuat!");
+        window.location.href = "login.html";
+      } catch (error) {
+        alert("Gagal mendaftar: " + error.message);
+      }
+    });
+  </script>
+</body>
+</html>

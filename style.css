@@ -1,0 +1,269 @@
+/* === GLOBAL === */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: url("images/bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+}
+
+/* === OVERLAY supaya teks tetap jelas === */
+.overlay {
+  background: rgba(0, 0, 0, 0.55);
+  min-height: 100vh;
+  width: 100%;
+  padding-top: 0;
+}
+
+/* === LOGIN PAGE === */
+/* 🌆 Body halaman login */
+.login-body {
+  display: flex;
+  justify-content: center;   /* tengah horizontal */
+  align-items: center;       /* tengah vertikal */
+  min-height: 100vh;         /* penuh tinggi layar */
+  background: url("images/bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  margin: 0;
+}
+
+/* 🪟 Kotak login */
+.login-container {
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(255, 255, 255, 0.369);
+  width: 320px;
+  animation: fadeSlideIn 1.0s ease forwards;
+}
+
+
+.login-container h1 {
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.subtitle {
+  color: #ddd;
+  margin-bottom: 25px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  color: #000;
+  outline: none;
+}
+
+.btn-primary, .btn-secondary {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(140deg, #380202, #00ff62);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #e004d9, #07abd495);
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+  transform: scale(1.03);
+  opacity: 0.9;
+}
+
+.message {
+  margin-top: 12px;
+  font-size: 0.9em;
+  color: #fff;
+}
+
+/* === DASHBOARD === */
+.navbar {
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  backdrop-filter: blur(8px);
+}
+
+.btn-logout {
+  background: #cb1414;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-logout:hover {
+  background: #87071a;
+}
+
+.content {
+  max-width: 600px;
+  margin: 40px auto;
+  background: rgba(255, 255, 255, 0.123);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 40px rgba(255, 255, 255, 0.386);
+}
+
+.task-box h3 {
+  margin-bottom: 15px;
+  color: #fff;
+  text-align: center;
+}
+
+.task-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-input input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #000000;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #031e3b, #07abd495);
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-list li {
+  background: rgba(255, 255, 255, 0.363);
+  margin-bottom: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  transition: transform 0.5s;
+}
+
+.task-list li:hover {
+  transform: scale(1.02);
+}
+
+.task-list button {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+  margin-left: 8px;
+}
+
+.task-list button:hover {
+  transform: scale(1.1);
+}
+
+button:focus {
+  outline: none;
+}
+
+/* === ANIMASI MASUK LOGIN === */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === ANIMASI MUNCUL TUGAS === */
+@keyframes slideInTask {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* === Efek klik lembut === */
+button:active {
+  transform: scale(0.95);
+}
+
+/* === Terapkan animasi login === */
+.login-container {
+  animation: fadeSlideIn 0.8s ease forwards;
+}
+
+/* === Terapkan animasi daftar tugas === */
+.task-list li {
+  animation: slideInTask 0.5s ease forwards;
+}
+
+/* === Efek hover tambahan === */
+.task-list li:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 10px rgb(255, 255, 255);
+}
+
+/* === Tambahan transisi umum === */
+button, input, .task-list li {
+  transition: all 0.3s ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-container {
+  animation: fadeSlideIn 0.8s ease forwards;
+}
+

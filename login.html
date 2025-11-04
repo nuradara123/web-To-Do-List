@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | TO DO LIST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+      <h1>To Do List</h1>
+      <p class="subtitle">Selamat Datang Di Web To Do List  ^-^</p>
+      <input type="email" id="email" placeholder="Email" class="input-field">
+      <input type="password" id="password" placeholder="Password" class="input-field">
+
+      <button id="loginBtn" class="btn-primary">Login</button>
+      <button id="registerBtn" class="btn-secondary">Daftar</button>
+
+      <p id="message" class="message"></p>
+    </div>
+  </div>
+
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA7JlvOA_0iqrZHNHIxa61V7qlWn1TRclk",
+  authDomain: "manajemen-tugas-cloud.firebaseapp.com",
+  projectId: "manajemen-tugas-cloud",
+  storageBucket: "manajemen-tugas-cloud.firebasestorage.app",
+  messagingSenderId: "589066594631",
+  appId: "1:589066594631:web:dfe0eac13249c9902b4462",
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const message = document.getElementById("message");
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if (!isValidEmail(email)) {
+    message.textContent = "Format email tidak valid!";
+    message.style.color = "yellow";
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    window.location.href = "index.html";
+  } catch (err) {
+    message.textContent = "Login gagal: " + err.message;
+    message.style.color = "red";
+  }
+});
+
+document.getElementById("registerBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if (!isValidEmail(email)) {
+    message.textContent = "Email tidak valid! Contoh: nama@gmail.com";
+    message.style.color = "yellow";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password minimal 6 karakter!";
+    message.style.color = "yellow";
+    return;
+  }
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    message.textContent = "✅ Akun berhasil dibuat ! Silakan login.";
+    message.style.color = "lightgreen";
+  } catch (err) {
+    message.textContent = "Gagal daftar: " + err.message;
+    message.style.color = "red";
+  }
+});
+</script>
+</body>
+</html>
